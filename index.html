@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Domain-Shop</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="cookies-notification hidden" id="cookiesNotification">
+      <div class="cookies-text">
+        <p>
+          ჩვენი მაღაზია იყენებს cookies-ებს თქვენი გამოცდილების
+          გასაუმჯობესებლად. ჩვენი პოლიტიკის გასაგებად, გთხოვთ, წაიკითხოთ ჩვენი
+          <a href="#" style="color: var(--shop-secondary)"
+            >კონფიდენციალურობის პოლიტიკა</a
+          >.
+        </p>
+      </div>
+      <button class="btn" id="acceptCookies">მიღება</button>
+    </div>
+
+    <div class="cart-modal" id="cartModal">
+      <div class="cart-modal-header">
+        <h3><i class="fas fa-shopping-cart"></i> თქვენი კალათა</h3>
+        <button class="close-cart" id="closeCart">&times;</button>
+      </div>
+      <div id="cartItemsContainer">
+        <p class="text-center">კალათა ცარიელია</p>
+      </div>
+      <div class="cart-summary" id="cartSummary" style="display: none">
+        <div class="cart-total">
+          <span>ჯამი:</span>
+          <span id="cartTotal">0.00 ₾</span>
+        </div>
+        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem">
+          შეკვეთის გაფორმება
+        </button>
+      </div>
+    </div>
+
+    <div class="scroll-to-top" id="scrollToTop">
+      <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <header id="mainHeader">
+      <div class="container">
+        <div class="header-content">
+          <a href="#" class="logo">
+            <i class="fas fa-laptop-code"></i>
+            <span>Domain</span>Shop
+          </a>
+
+          <ul class="nav-links" id="navLinks">
+            <li>
+              <a href="#home"><i class="fas fa-home"></i> მთავარი</a>
+            </li>
+            <li>
+              <a href="#products"><i class="fas fa-box"></i> პროდუქტები</a>
+            </li>
+            <li>
+              <a href="#checkout"><i class="fas fa-credit-card"></i> შეკვეთა</a>
+            </li>
+            <li>
+              <a href="#api"><i class="fas fa-database"></i> სპონსორები</a>
+            </li>
+            <li>
+              <a href="#filter"><i class="fas fa-filter"></i> ფილტრი</a>
+            </li>
+            <li>
+              <a href="#faq"><i class="fas fa-question-circle"></i> FAQ</a>
+            </li>
+            <li>
+              <a href="#categories"><i class="fas fa-tags"></i> კატეგორიები</a>
+            </li>
+            <li class="cart-icon">
+              <a href="#" id="cartButton">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="burger" id="burgerBtn">
+            <div class="burger-line"></div>
+            <div class="burger-line"></div>
+            <div class="burger-line"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="container">
+        <h1>თანამედროვე ტექნოლოგიები ერთ სივრცეში</h1>
+        <p>
+          გამოიკვლიეთ ჩვენი კოლექცია უახლესი ტექნიკის, პროგრამული უზრუნველყოფისა
+          და აქსესუარების. ხარისხი, საიმედოობა და უკეთესი ფასები.
+        </p>
+        <a href="#products" class="btn">იყიდე ახლავე</a>
+      </div>
+    </section>
+
+    <section class="slider-section" id="products">
+      <div class="container">
+        <div class="section-title">
+          <h2>პოპულარული პროდუქტები</h2>
+          <p>გაეცანით ჩვენს ყველაზე მოთხოვნად პროდუქტებს</p>
+        </div>
+
+        <div class="swiper">
+          <div class="swiper-wrapper">
+            <div
+              class="swiper-slide"
+              style="
+                background-image: url('https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+              "
+            >
+              <h3>ლეპტოპები</h3>
+              <p>მაღალი პროდუქტიულობა და გამძლეობა</p>
+              <p class="product-price" style="margin-top: 1rem">
+                1999.99 ₾-დან
+              </p>
+            </div>
+            <div
+              class="swiper-slide"
+              style="
+                background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+              "
+            >
+              <h3>პროგრამული უზრუნველყოფა</h3>
+              <p>ლიცენზირებული პროგრამები ყველა მომხმარებლისთვის</p>
+              <p class="product-price" style="margin-top: 1rem">299.99 ₾-დან</p>
+            </div>
+            <div
+              class="swiper-slide"
+              style="
+                background-image: url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+              "
+            >
+              <h3>ვებ დომენები და ჰოსტინგი</h3>
+              <p>საიტის შექმნა პროფესიონალური ინსტრუმენტებით</p>
+              <p class="product-price" style="margin-top: 1rem">
+                49.99 ₾/წელიწადში
+              </p>
+            </div>
+            <div
+              class="swiper-slide"
+              style="
+                background-image: url('https://images.unsplash.com/photo-1516116216624-53e697fedbea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1228&q=80');
+              "
+            >
+              <h3>პროგრამირების კურსები</h3>
+              <p>ისწავლეთ პროგრამირება პროფესიონალებისგან</p>
+              <p class="product-price" style="margin-top: 1rem">599.99 ₾-დან</p>
+            </div>
+          </div>
+
+          <div class="swiper-pagination"></div>
+          <div class="swiper-button-next"></div>
+          <div class="swiper-button-prev"></div>
+        </div>
+
+        <div class="products-grid">
+          <div class="product-card">
+            <div
+              class="product-image"
+              style="
+                background-image: url('https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1142&q=80');
+              "
+            ></div>
+            <div class="product-info">
+              <h3 class="product-title">Gaming PC RTX 5080</h3>
+              <div class="product-rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+                <span>(24)</span>
+              </div>
+              <p class="product-price">3,499.99 ₾</p>
+              <p>გამერთული PC თამაშებისთვის და პროგრამირებისთვის</p>
+              <div class="product-actions">
+                <button
+                  class="btn btn-primary add-to-cart"
+                  data-id="1"
+                  data-name="Gaming PC RTX 5080"
+                  data-price="3499.99"
+                >
+                  <i class="fas fa-cart-plus"></i> კალათაში
+                </button>
+                <button
+                  class="btn"
+                  style="background-color: var(--shop-primary)"
+                >
+                  <i class="fas fa-info-circle"></i> დეტალები
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div
+              class="product-image"
+              style="
+                background-image: url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+              "
+            ></div>
+            <div class="product-info">
+              <h3 class="product-title">
+                სრული კურსი ვებ დეველოპმენტში HTML, CSS, JavaScript
+              </h3>
+              <div class="product-rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <span>(156)</span>
+              </div>
+              <p class="product-price">199.99 ₾/წელიწადში</p>
+              <p>სრული კურსი ვებ დეველოპმენტში HTML, CSS, JavaScript</p>
+              <div class="product-actions">
+                <button
+                  class="btn btn-primary add-to-cart"
+                  data-id="2"
+                  data-name="Microsoft Office 365"
+                  data-price="199.99"
+                >
+                  <i class="fas fa-cart-plus"></i> კალათაში
+                </button>
+                <button
+                  class="btn"
+                  style="background-color: var(--shop-primary)"
+                >
+                  <i class="fas fa-info-circle"></i> დეტალები
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div
+              class="product-image"
+              style="
+                background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1174&q=80');
+              "
+            ></div>
+            <div class="product-info">
+              <h3 class="product-title">Premium Domain + Hosting</h3>
+              <div class="product-rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+                <span>(89)</span>
+              </div>
+              <p class="product-price">599.99 ₾</p>
+              <p>პრემიუმ დომენი და ჰოსტინგი 1 წლის განმავლობაში</p>
+              <div class="product-actions">
+                <button
+                  class="btn btn-primary add-to-cart"
+                  data-id="3"
+                  data-name="Web Development Course"
+                  data-price="599.99"
+                >
+                  <i class="fas fa-cart-plus"></i> კალათაში
+                </button>
+                <button
+                  class="btn"
+                  style="background-color: var(--shop-primary)"
+                >
+                  <i class="fas fa-info-circle"></i> დეტალები
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div
+              class="product-image"
+              style="
+                background-image: url('https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+              "
+            ></div>
+            <div class="product-info">
+              <h3 class="product-title">კონსოლები და ეგეტები</h3>
+              <div class="product-rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <span>(42)</span>
+              </div>
+              <p class="product-price">149.99 ₾/წელიწადში</p>
+              <p>კონსოლები და ეგეტები</p>
+              <div class="product-actions">
+                <button
+                  class="btn btn-primary add-to-cart"
+                  data-id="4"
+                  data-name="Premium Domain + Hosting"
+                  data-price="149.99"
+                >
+                  <i class="fas fa-cart-plus"></i> კალათაში
+                </button>
+                <button
+                  class="btn"
+                  style="background-color: var(--shop-primary)"
+                >
+                  <i class="fas fa-info-circle"></i> დეტალები
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-section" id="checkout">
+      <div class="container">
+        <div class="section-title">
+          <h2>შეკვეთის გაფორმება</h2>
+          <p>შეავსეთ ფორმა შეკვეთის დასასრულებლად</p>
+        </div>
+
+        <div class="form-container">
+          <form id="validationForm">
+            <div class="form-group">
+              <label for="name"><i class="fas fa-user"></i> სრული სახელი</label>
+              <input
+                type="text"
+                id="name"
+                class="form-control"
+                placeholder="შეიყვანეთ თქვენი სახელი და გვარი"
+              />
+              <div class="error-message" id="nameError">
+                სახელი უნდა შეიცავდეს მინიმუმ 2 სიმბოლოს და მხოლოდ ასოებს
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email"
+                ><i class="fas fa-envelope"></i> ელ. ფოსტა</label
+              >
+              <input
+                type="email"
+                id="email"
+                class="form-control"
+                placeholder="შეიყვანეთ თქვენი ელ. ფოსტა"
+              />
+              <div class="error-message" id="emailError">
+                გთხოვთ შეიყვანოთ სწორი ელ. ფოსტის მისამართი
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="phone"
+                ><i class="fas fa-phone"></i> ტელეფონის ნომერი</label
+              >
+              <input
+                type="text"
+                id="phone"
+                class="form-control"
+                placeholder="შეიყვანეთ თქვენი ტელეფონის ნომერი"
+              />
+              <div class="error-message" id="phoneError">
+                ტელეფონის ნომერი უნდა შეესაბამებოდეს ფორმატს: 5XX-XXX-XXX
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="address"><i class="fas fa-home"></i> მისამართი</label>
+              <input
+                type="text"
+                id="address"
+                class="form-control"
+                placeholder="შეიყვანეთ თქვენი სრული მისამართი"
+              />
+              <div class="error-message" id="addressError">
+                მისამართი არ უნდა იყოს ცარიელი
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="password"
+                ><i class="fas fa-lock"></i> პაროლი ანგარიშისთვის</label
+              >
+              <div class="password-container">
+                <input
+                  type="password"
+                  id="password"
+                  class="form-control"
+                  placeholder="შექმენით პაროლი ანგარიშისთვის"
+                />
+                <span class="toggle-password" id="togglePassword">
+                  <i class="far fa-eye"></i>
+                </span>
+              </div>
+              <div class="error-message" id="passwordError">
+                პაროლი უნდა შეიცავდეს მინიმუმ 8 სიმბოლოს, ერთ დიდ ასოს, ერთ
+                ციფრს და ერთ სპეციალურ სიმბოლოს
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+              style="width: 100%; margin-top: 1.5rem"
+            >
+              <i class="fas fa-check-circle"></i> შეკვეთის დადასტურება
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="api-section" id="api">
+      <div class="container">
+        <div class="section-title">
+          <h2>ჩვენი სპონსორები</h2>
+          <p>მომხმარებლების სია</p>
+        </div>
+
+        <div class="api-data-container" id="apiDataContainer">
+          <div class="loading">პროდუქტების მონაცემების ჩატვირთვა...</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="filter-section" id="filter">
+      <div class="container">
+        <div class="section-title">
+          <h2>პროდუქტების ფილტრი</h2>
+          <p>გაფილტრეთ პროდუქტები კატეგორიის მიხედვით</p>
+        </div>
+
+        <div class="filter-controls">
+          <button class="filter-btn active" data-filter="all">ყველა</button>
+          <button class="filter-btn" data-filter="laptop">ლეპტოპები</button>
+          <button class="filter-btn" data-filter="software">
+            პროგრამული უზრუნველყოფა
+          </button>
+          <button class="filter-btn" data-filter="course">კურსები</button>
+          <button class="filter-btn" data-filter="accessory">
+            აქსესუარები
+          </button>
+        </div>
+
+        <div class="filter-items">
+          <div class="filter-item" data-category="laptop">
+            <h3>Gaming Laptop</h3>
+            <p>გამერთული ლეპტოპი თამაშებისთვის</p>
+            <p class="product-price" style="margin-top: 0.5rem">3,499.99 ₾</p>
+          </div>
+          <div class="filter-item" data-category="laptop">
+            <h3>Business Laptop</h3>
+            <p>ლეპტოპი ბიზნესისთვის</p>
+            <p class="product-price" style="margin-top: 0.5rem">2,199.99 ₾</p>
+          </div>
+          <div class="filter-item" data-category="software">
+            <h3>Windows 11 Pro</h3>
+            <p>ოპერაციული სისტემა</p>
+            <p class="product-price" style="margin-top: 0.5rem">299.99 ₾</p>
+          </div>
+          <div class="filter-item" data-category="software">
+            <h3>Adobe Creative Cloud</h3>
+            <p>დიზაინის პაკეტი</p>
+            <p class="product-price" style="margin-top: 0.5rem">
+              599.99 ₾/წელიწადში
+            </p>
+          </div>
+          <div class="filter-item" data-category="course">
+            <h3>Python Course</h3>
+            <p>პროგრამირების კურსი</p>
+            <p class="product-price" style="margin-top: 0.5rem">499.99 ₾</p>
+          </div>
+          <div class="filter-item" data-category="course">
+            <h3>Data Science Course</h3>
+            <p>მონაცემთა მეცნიერების კურსი</p>
+            <p class="product-price" style="margin-top: 0.5rem">799.99 ₾</p>
+          </div>
+          <div class="filter-item" data-category="accessory">
+            <h3>Gaming Mouse</h3>
+            <p>თამაშებისთვის განკუთვნილი მაუსი</p>
+            <p class="product-price" style="margin-top: 0.5rem">89.99 ₾</p>
+          </div>
+          <div class="filter-item" data-category="accessory">
+            <h3>Mechanical Keyboard</h3>
+            <p>მექანიკური კლავიატურა</p>
+            <p class="product-price" style="margin-top: 0.5rem">129.99 ₾</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="accordion-section" id="faq">
+      <div class="container">
+        <div class="section-title">
+          <h2>ხშირად დასმული კითხვები</h2>
+          <p>გაეცანით ჩვენი მაღაზიის ხშირად დასმულ კითხვებს</p>
+        </div>
+
+        <div class="accordion">
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <h3>
+                <i class="fas fa-shipping-fast"></i> როგორ მუშაობს მიწოდება და
+                რა ღირს?
+              </h3>
+              <span class="accordion-icon"
+                ><i class="fas fa-chevron-down"></i
+              ></span>
+            </div>
+            <div class="accordion-content">
+              <p>
+                ჩვენ ვაწარმოებთ მიწოდებას მთელ საქართველოში. თბილისში მიწოდება
+                უფასოა 100 ₾-ზე მეტი შეკვეთისთვის. რეგიონებში მიწოდების
+                ღირებულება 10-20 ₾-ია შეკვეთის ოდენობიდან გამომდინარე. მიწოდების
+                დროა 1-3 სამუშაო დღე თბილისში და 3-7 სამუშაო დღე რეგიონებში.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <h3>
+                <i class="fas fa-undo"></i> როგორ მუშაობს დაბრუნების პოლიტიკა?
+              </h3>
+              <span class="accordion-icon"
+                ><i class="fas fa-chevron-down"></i
+              ></span>
+            </div>
+            <div class="accordion-content">
+              <p>
+                ჩვენ გვაქვს 14-დღიანი დაბრუნების პოლიტიკა. თქვენ შეგიძლიათ
+                დააბრუნოთ პროდუქტი 14 დღის განმავლობაში მისი მიღების დღიდან, იმ
+                პირობით, რომ პროდუქტი არის ორიგინალურ მდგომარეობაში და აქვს
+                ყველა აქსესუარი. პროგრამული უზრუნველყოფის და ციფრული პროდუქტების
+                დაბრუნება შესაძლებელია მხოლოდ ლიცენზიის გამოყენების გარეშე.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <h3>
+                <i class="fas fa-shield-alt"></i> რა გარანტიას გაძლევთ
+                პროდუქტებზე?
+              </h3>
+              <span class="accordion-icon"
+                ><i class="fas fa-chevron-down"></i
+              ></span>
+            </div>
+            <div class="accordion-content">
+              <p>
+                ყველა ტექნიკურ პროდუქტს გააჩნია მწარმოებლის გარანტია 12-24 თვის
+                განმავლობაში. პროგრამულ უზრუნველყოფას აქვს ლიცენზიის
+                ხელმისაწვდომობის გარანტია. კურსებს აქვთ მიუწვდომლობის გარანტია.
+                გარანტიის პერიოდში ყველა დეფექტურ პროდუქტს ვანაცვლებთ ან
+                ვარემონტებთ უფასოდ.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <h3>
+                <i class="fas fa-credit-card"></i> რა გადახდის მეთოდებს გიწევთ?
+              </h3>
+              <span class="accordion-icon"
+                ><i class="fas fa-chevron-down"></i
+              ></span>
+            </div>
+            <div class="accordion-content">
+              <p>
+                ჩვენ ვიღებთ სხვადასხვა გადახდის მეთოდებს: საბანკო ბარათები
+                (Visa, MasterCard), ონლაინ გადახდა ბანკების მეშვეობით,
+                საქართველოს ბანკი, თიბისი ბანკი, ბოგი, ნაღდი ფული მიწოდებისას,
+                და სხვა ონლაინ გადახდის სერვისები. ყველა გადახდა ხდება დაცულ
+                კანალებზე და ჩვენ არ ვინახავთ თქვენს საბანკო ინფორმაციას.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="multiselect-section" id="categories">
+      <div class="container">
+        <div class="section-title">
+          <h2>კატეგორიების არჩევა</h2>
+          <p>
+            აირჩიეთ თქვენთვის საინტერესო კატეგორიები - მონაცემები ინახება
+            localStorage-ში
+          </p>
+        </div>
+
+        <div class="multiselect-container" id="multiselectContainer">
+          <div class="loading">კატეგორიები იტვირთება...</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3><i class="fas fa-laptop-code"></i> Domain-Shop</h3>
+            <p>
+              თანამედროვე ტექნოლოგიების ონლაინ მაღაზია. ხარისხი, საიმედოობა და
+              პროფესიონალიზმი.
+            </p>
+            <div class="social-icons" style="margin-top: 1rem">
+              <a
+                href="#"
+                style="color: white; margin-right: 10px; font-size: 1.2rem"
+                ><i class="fab fa-facebook"></i
+              ></a>
+              <a
+                href="#"
+                style="color: white; margin-right: 10px; font-size: 1.2rem"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a
+                href="#"
+                style="color: white; margin-right: 10px; font-size: 1.2rem"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a href="#" style="color: white; font-size: 1.2rem"
+                ><i class="fab fa-youtube"></i
+              ></a>
+            </div>
+          </div>
+
+          <div class="footer-column">
+            <h3><i class="fas fa-link"></i> სწრაფი ბმულები</h3>
+            <div class="footer-links">
+              <a href="#home"><i class="fas fa-chevron-right"></i> მთავარი</a>
+              <a href="#products"
+                ><i class="fas fa-chevron-right"></i> პროდუქტები</a
+              >
+              <a href="#checkout"
+                ><i class="fas fa-chevron-right"></i> შეკვეთა</a
+              >
+              <a href="#faq"><i class="fas fa-chevron-right"></i> FAQ</a>
+              <a href="#categories"
+                ><i class="fas fa-chevron-right"></i> კატეგორიები</a
+              >
+            </div>
+          </div>
+
+          <div class="footer-column">
+            <h3><i class="fas fa-info-circle"></i> ინფორმაცია</h3>
+            <div class="footer-links">
+              <a href="#"><i class="fas fa-chevron-right"></i> ჩვენ შესახებ</a>
+              <a href="#"
+                ><i class="fas fa-chevron-right"></i> კონფიდენციალურობის
+                პოლიტიკა</a
+              >
+              <a href="#"
+                ><i class="fas fa-chevron-right"></i> მიწოდების პირობები</a
+              >
+              <a href="#"><i class="fas fa-chevron-right"></i> გარანტია</a>
+              <a href="#"
+                ><i class="fas fa-chevron-right"></i> დაბრუნების პოლიტიკა</a
+              >
+            </div>
+          </div>
+
+          <div class="footer-column">
+            <h3><i class="fas fa-address-card"></i> კონტაქტი</h3>
+            <p><i class="fas fa-map-marker-alt"></i> თბილისი, საქართველო</p>
+            <p><i class="fas fa-phone"></i> +995 555 12 34 56</p>
+            <p><i class="fas fa-envelope"></i> info@technoshop.ge</p>
+            <p><i class="fas fa-clock"></i> ორშ-პარ: 10:00-20:00</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/scrollreveal"></script>
+
+    <script src="main.js"></script>
+  </body>
+</html>
